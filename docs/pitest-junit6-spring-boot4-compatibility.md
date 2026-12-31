@@ -19,6 +19,15 @@ recorded in its `CHANGELOG.md` under `1.20.0 - Unreleased`. It is not part of
 the latest `1.19.0` release; see the workaround below and issue
 [#406](https://github.com/szpak/gradle-pitest-plugin/issues/406).
 
+## Upstream contributions
+
+- JUnit 6 documentation, Maven fixtures and CI:
+  <https://github.com/pitest/pitest-junit5-plugin/pull/116>
+- Gradle JUnit 6 / Spring Boot 4 regression test and documentation:
+  <https://github.com/szpak/gradle-pitest-plugin/pull/408>
+- Verification summary comment on issue #113:
+  <https://github.com/pitest/pitest-junit5-plugin/issues/113#issuecomment-8255054573>
+
 ## Summary
 
 `pitest-junit5-plugin` 1.2.3 works with JUnit 6.1.3 and Spring Boot 4 under
