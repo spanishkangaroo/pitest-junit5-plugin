@@ -6,6 +6,19 @@ Fork: `https://github.com/spanishkangaroo/pitest-junit5-plugin`
 
 Branch: `spike/junit6-spring-boot4`
 
+## Support status
+
+**Verified:** `pitest-junit5-plugin` 1.2.3 supports JUnit 6.1.3 and Spring Boot
+4.0.11 / 4.2.1 with PIT 1.31.1 on JDK 17 and JDK 25 in the tested Maven and
+Gradle configurations. No production change to the plugin was required.
+
+**Gradle fix:** the `io.spring.dependency-management` launcher-detection fix is
+in `gradle-pitest-plugin` master as commit `0044adc` (referencing
+[PR #404](https://github.com/szpak/gradle-pitest-plugin/pull/404)) and is
+recorded in its `CHANGELOG.md` under `1.20.0 - Unreleased`. It is not part of
+the latest `1.19.0` release; see the workaround below and issue
+[#406](https://github.com/szpak/gradle-pitest-plugin/issues/406).
+
 ## Summary
 
 `pitest-junit5-plugin` 1.2.3 works with JUnit 6.1.3 and Spring Boot 4 under

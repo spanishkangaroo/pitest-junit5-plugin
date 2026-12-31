@@ -1,6 +1,19 @@
 # Compatibility tests
 
-Reproducible fixtures for checking `pitest-junit5-plugin` against JUnit 6 and Spring Boot 4 with Maven and Gradle.
+Reproducible fixtures for checking `pitest-junit5-plugin` against JUnit 6 and
+Spring Boot 4 with Maven and Gradle.
+
+## Support status
+
+`pitest-junit5-plugin` 1.2.3 is compatibility-tested with JUnit 6.1.3 and
+Spring Boot 4.0.11 / 4.2.1 using PIT 1.31.1 on JDK 17 and JDK 25. Maven passes
+without changes. Gradle projects using Spring's
+`io.spring.dependency-management` plugin need `gradle-pitest-plugin` 1.20.0+
+(the launcher detection fix from
+[#404](https://github.com/szpak/gradle-pitest-plugin/pull/404), currently under
+`1.20.0 - Unreleased`), or with 1.19.0 must add
+`testRuntimeOnly 'org.junit.platform:junit-platform-launcher'` explicitly (or
+set `addJUnitPlatformLauncher = false` and add it manually).
 
 ## Requirements
 
