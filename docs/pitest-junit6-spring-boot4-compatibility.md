@@ -33,17 +33,22 @@ managed-version launcher gap that the unreleased 1.20.0 fixes.**
 
 ## Environment
 
+The full matrix was rerun on 2026-12-31 with the latest stable releases
+available at that time (pre-release/milestone versions excluded).
+
 - OS: Linux x86_64 (WSL2)
-- JDKs: Temurin 17.0.19+10, Temurin 25.0.2+10.0.LTS
-- Maven: 3.9.14
-- Gradle: 9.9.4 (wrapper)
-- Spring Boot: 4.0.11 and 4.2.1
-- JUnit: 6.1.3 (managed by Spring Boot BOM)
-- PIT: 1.31.1
-- `pitest-junit5-plugin`: released 1.2.3 and local fork build
+- JDKs: Temurin 17.0.21.1+2 and 25.0.5.1+2 (latest GA patches)
+- Maven: 3.10.3 (latest stable; 4.0.0-rc excluded)
+- Gradle: 9.9.4 (current stable, wrapper)
+- Spring Boot: 4.2.1 (latest stable); 4.0.11 (latest 4.0.x) as compatibility matrix
+- JUnit: 6.1.3 (latest stable; 6.2.0-M1 excluded as milestone)
+- PIT: 1.31.1 (latest stable)
+- `pitest-junit5-plugin`: 1.2.3 (latest stable) and local fork build
   `1.2.3-junit6-spike`
-- `gradle-pitest-plugin`: released 1.19.0 and master snapshot
+- `gradle-pitest-plugin`: 1.19.0 (latest stable) and master snapshot
   `1.19.1-SNAPSHOT`
+- Spring dependency-management Gradle plugin: 1.1.7 (latest stable)
+- Maven Surefire: 3.7.0; Maven Compiler: 3.16.0 (latest stable 3.x)
 
 The full runner completed 29 scenarios with all scenarios matching
 expectations: 26 expected-pass scenarios passed and 3 expected-failure
@@ -84,11 +89,12 @@ locally. It behaved the same as the released 1.2.3 artifact.
 
 ### Plugin baseline build note
 
-`mvn -B verify` in the plugin repository passes on JDK 17 (64 tests). On JDK 25
-the existing test build fails in `gmavenplus-plugin` while generating Groovy
-test stubs with `Unsupported class file major version 69`. This is a test
-tooling/Groovy limitation in the upstream build, not a JUnit 6 runtime failure.
-The compatibility fixtures themselves compile and run on JDK 25.
+With Maven 3.10.3, `mvn -B verify` in the plugin repository passes on JDK 17
+(64 tests). On JDK 25 the existing test build fails in `gmavenplus-plugin`
+while generating Groovy test stubs with `Unsupported class file major version
+69`. This is a test tooling/Groovy limitation in the upstream build, not a
+JUnit 6 runtime failure. The compatibility fixtures themselves compile and run
+on JDK 25 with the same Maven 3.10.3 toolchain.
 
 ## Gradle results
 

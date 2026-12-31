@@ -6,6 +6,7 @@ REPO_ROOT="$(cd "$ROOT/.." && pwd)"
 
 JAVA17="${JAVA_HOME_17:-}"
 JAVA25="${JAVA_HOME_25:-}"
+MAVEN_BIN="${MAVEN_BIN:-mvn}"
 
 if [[ ! -x "$JAVA17/bin/java" || ! -x "$JAVA25/bin/java" ]]; then
     echo "JAVA_HOME_17 and JAVA_HOME_25 must point to JDK 17 and JDK 25 installations." >&2
@@ -99,7 +100,7 @@ run_expect_failure() {
 }
 
 echo "Building local pitest-junit5-plugin artifact $FORK_PLUGIN_VERSION with JDK 17..."
-with_java "$JAVA17" mvn -B -DskipTests -Drevision="$FORK_PLUGIN_VERSION" \
+with_java "$JAVA17" "$MAVEN_BIN" -B -DskipTests -Drevision="$FORK_PLUGIN_VERSION" \
     -f "$REPO_ROOT/pom.xml" install > "$RESULTS_DIR/setup-fork-plugin.log" 2>&1
 if [[ $? -ne 0 ]]; then
     echo "Failed to build local fork artifact; see $RESULTS_DIR/setup-fork-plugin.log" >&2
@@ -140,18 +141,18 @@ GRADLEW="$GRADLE_FIXTURE/gradlew"
 
 for jdk in 17 25; do
     run_expect_pass "maven-plain-junit6-jdk${jdk}" "$jdk" "$PLAIN_REPORT" \
-        mvn -B -f "$PLAIN_POM" verify org.pitest:pitest-maven:mutationCoverage
+        "$MAVEN_BIN" -B -f "$PLAIN_POM" verify org.pitest:pitest-maven:mutationCoverage
 
     for spring_boot in 4.0.11 4.2.1; do
         run_expect_pass "maven-spring-boot-${spring_boot}-jdk${jdk}" "$jdk" "$SPRING_REPORT" \
-            mvn -B -f "$SPRING_POM" \
+            "$MAVEN_BIN" -B -f "$SPRING_POM" \
                 -Dspring-boot.version="$spring_boot" \
                 -Dpitest.junit5.plugin.version=1.2.3 \
                 verify org.pitest:pitest-maven:mutationCoverage
     done
 
     run_expect_pass "maven-spring-boot-4.2.1-fork-plugin-jdk${jdk}" "$jdk" "$SPRING_REPORT" \
-        mvn -B -f "$SPRING_POM" \
+        "$MAVEN_BIN" -B -f "$SPRING_POM" \
             -Dspring-boot.version=4.2.1 \
             -Dpitest.junit5.plugin.version="$FORK_PLUGIN_VERSION" \
             verify org.pitest:pitest-maven:mutationCoverage
