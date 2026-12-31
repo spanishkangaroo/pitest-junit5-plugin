@@ -1,0 +1,74 @@
+buildscript {
+    ext {
+        pitestGradlePluginVersion = project.findProperty('pitestGradlePluginVersion') ?: '1.19.0'
+        springBootVersion = project.findProperty('springBootVersion') ?: '4.2.1'
+        junit5PluginVersionValue = project.findProperty('junit5PluginVersion') ?: '1.2.3'
+        pitestToolVersion = project.findProperty('pitestVersion') ?: '1.31.1'
+        useDependencyManagement = (project.findProperty('useDependencyManagement') ?: 'false').toString().toBoolean()
+        disableLauncherAutoAdd = (project.findProperty('disableLauncherAutoAdd') ?: 'false').toString().toBoolean()
+        explicitLauncher = (project.findProperty('explicitLauncher') ?: 'true').toString().toBoolean()
+    }
+    repositories {
+        mavenLocal()
+        gradlePluginPortal()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "info.solidsoft.gradle.pitest:gradle-pitest-plugin:${pitestGradlePluginVersion}"
+        classpath 'io.spring.gradle:dependency-management-plugin:1.1.7'
+    }
+}
+
+apply plugin: 'java'
+if (useDependencyManagement) {
+    apply plugin: 'io.spring.dependency-management'
+}
+apply plugin: 'info.solidsoft.pitest'
+
+group = 'es.cuadril.pitest.compat'
+version = '1.0.0'
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+if (useDependencyManagement) {
+    dependencyManagement {
+        imports {
+            mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+        }
+    }
+} else {
+    dependencies {
+        implementation platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+        testImplementation platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+        testRuntimeOnly platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+    }
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    if (explicitLauncher) {
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+pitest {
+    pitestVersion = pitestToolVersion
+    junit5PluginVersion = junit5PluginVersionValue
+    targetClasses = ['es.cuadril.pitest.compat.gradle.DiscountService']
+    targetTests = ['es.cuadril.pitest.compat.gradle.DiscountServiceTest']
+    outputFormats = ['XML', 'HTML']
+    timestampedReports = false
+    mutationThreshold = 60
+    threads = 2
+    if (disableLauncherAutoAdd) {
+        addJUnitPlatformLauncher = false
+    }
+}
