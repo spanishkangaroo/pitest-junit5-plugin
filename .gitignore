@@ -24,3 +24,9 @@ nbbuild/
 dist/
 nbdist/
 .nb-gradle/
+
+### Compatibility test fixtures ###
+compatibility-tests/**/target/
+compatibility-tests/**/build/
+compatibility-tests/**/.gradle/
+compatibility-tests/results/
